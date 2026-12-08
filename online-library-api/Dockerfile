@@ -8,5 +8,5 @@ RUN mvn -q -B package -DskipTests
 FROM eclipse-temurin:21.0.8_9-jre
 WORKDIR /app
 COPY --from=build /app/target/online-library-api-*.jar app.jar
-EXPOSE 8080
+EXPOSE 8070
 ENTRYPOINT ["java", "-jar", "app.jar"]
