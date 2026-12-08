@@ -51,7 +51,7 @@ Cerut înainte de U-a: lecția de client în stack-ul clientului tău (component
 | F3a | Keycloak în compose (8170), realm fără înregistrare, roluri `MEMBER` și `LIBRARIAN`, permisiuni deduse din rol în cod, `GET /api/users/me`, 401 / 403 ca `ProblemDetail`; testele de scriere din F1–F2 trec pe token | „Trecerea pe Keycloak”: realm, resource server, `SecurityIT` | — (lecția `spring-security-keycloak` e cerută înainte de curs) |
 | F3b | auto-înregistrarea: `registrationAllowed: true`, `MEMBER` în rolul implicit, `create-user.sh` scoate rolul implicit la `LIBRARIAN` | `online-shop-realm.json` (`registrationAllowed`, `CUSTOMER` implicit) | — |
 | F4 | împrumuturi: termene, stare calculată, penalizare, 409; migrările `loans` (`member_id`, `member_email`, `member_name`) și catalogul de pornire; handlerul generic 500 | F4 | — (+ handlerul 500) |
-| U-a | clientul: schelet, login, catalog; `config.json`; câte un test Playwright pe ecran | U1–U3 + „Clienții Angular și Vue” | login OIDC cu PKCE în SPA |
+| U-a | clientul: schelet, login, catalog; `config.json`; câte un test Playwright pe ecran | U1–U3 (`online-shop-client-react/`) | login OIDC cu PKCE în SPA |
 | U-b | clientul: formularul de carte, „Împrumuturile mele” și ecranul bibliotecarului | U4 | — |
 | O | stiva în compose: `api` și clientul cu `build:`, nginx ca intrare unică pe 8170; compose-ul de până atunci devine `docker-compose.local.yaml` | Ops + nginx + `docker-compose.local.yaml` | nginx |
 | F5 | `online-library-ai`: server MCP, token cu scope `mcp`, un rol de client pe unealtă, `/mcp` în nginx | F5 + „MCP cu permisiuni” | server MCP |

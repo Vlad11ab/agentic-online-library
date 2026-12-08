@@ -266,7 +266,7 @@ Gata când:
 | | |
 |---|---|
 | Construiești | `online-library-client/`, clientul tău (același stack ca în modelul tău), același ca în `online-school`: schelet, login prin Keycloak, catalogul |
-| Tipar din model | U1–U3 din `online-shop-client-react/` (sau `-angular`, `-vue`) și „Clienții Angular și Vue” (`config.json`, aceleași ecrane și texte). Pentru login: `keycloak-js` (`online-shop-client-react/package.json`), `public/silent-check-sso.html`, `src/lib/config.ts`, `e2e/mock-api.ts` și `e2e/auth.spec.ts` (Keycloak interceptat) |
+| Tipar din model | U1–U3 din `online-shop-client-react/` (adresele din `public/config.json`). Pentru login: `keycloak-js` (`online-shop-client-react/package.json`), `public/silent-check-sso.html`, `src/lib/config.ts`, `e2e/mock-api.ts` și `e2e/auth.spec.ts` (Keycloak interceptat) |
 | NEW | login OIDC cu PKCE în SPA |
 | Migrări | niciuna |
 | Rute | consumă `GET /api/books`, `GET /api/authors`, `GET /api/users/me`; nicio rută nouă |
