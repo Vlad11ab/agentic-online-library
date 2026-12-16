@@ -7,6 +7,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.lang.reflect.Method;
 import java.time.Clock;
 import java.time.ZoneOffset;
 import java.util.Optional;
@@ -52,6 +53,26 @@ class BookCommandServiceTest {
     }
 
     @Test
+    void createPassesRequestFieldsAndClockTimeToSavedEntity() {
+        // Arrange
+        BookRequest request = BookFixtures.firstRequest();
+        when(bookRepository.existsByIsbn(BookFixtures.FIRST)).thenReturn(false);
+        when(bookRepository.save(any(Book.class))).thenReturn(BookFixtures.first(1L));
+
+        // Act
+        bookCommandService.create(request);
+
+        // Assert
+        ArgumentCaptor<Book> saved = ArgumentCaptor.forClass(Book.class);
+        verify(bookRepository).save(saved.capture());
+        assertThat(saved.getValue().getIsbn()).isEqualTo(request.isbn());
+        assertThat(saved.getValue().getTitle()).isEqualTo(request.title());
+        assertThat(saved.getValue().getPublishedYear()).isEqualTo(request.publishedYear());
+        assertThat(saved.getValue().getTotalCopies()).isEqualTo(request.totalCopies());
+        assertThat(saved.getValue().getCreatedAt()).isEqualTo(BookFixtures.CREATED_AT);
+    }
+
+    @Test
     void createThrowsWhenIsbnIsTaken() {
         // Arrange
         when(bookRepository.existsByIsbn(BookFixtures.FIRST)).thenReturn(true);
@@ -72,9 +93,17 @@ class BookCommandServiceTest {
         when(bookRepository.save(any(Book.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
-        bookCommandService.update(1L, request);
+        BookResponse response = bookCommandService.update(1L, request);
 
         // Assert
+        assertThat(response).isEqualTo(new BookResponse(
+                1L,
+                request.isbn(),
+                request.title(),
+                request.publishedYear(),
+                request.totalCopies(),
+                request.totalCopies(),
+                BookFixtures.CREATED_AT));
         ArgumentCaptor<Book> saved = ArgumentCaptor.forClass(Book.class);
         verify(bookRepository).save(saved.capture());
         assertThat(saved.getValue().getIsbn()).isEqualTo(request.isbn());
@@ -127,5 +156,18 @@ class BookCommandServiceTest {
         // Act + Assert
         assertThatThrownBy(() -> bookCommandService.delete(99L))
                 .isInstanceOf(BookNotFoundException.class);
+        verify(bookRepository, never()).delete(any(Book.class));
+    }
+
+    @Test
+    void deleteReturnsVoid() throws NoSuchMethodException {
+        // Arrange
+        Method delete = BookCommandService.class.getMethod("delete", Long.class);
+
+        // Act
+        Class<?> returnType = delete.getReturnType();
+
+        // Assert
+        assertThat(returnType).isEqualTo(void.class);
     }
 }
