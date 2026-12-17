@@ -4,8 +4,8 @@ services:
     environment:
       MYSQL_DATABASE: online_library
       MYSQL_USER: ${DB_USERNAME:-library}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-library}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD}
     ports:
       - "127.0.0.1:3308:3306"
     volumes:
@@ -23,7 +23,7 @@ services:
     environment:
       DB_URL: jdbc:mysql://mysql:3306/online_library
       DB_USERNAME: ${DB_USERNAME:-library}
-      DB_PASSWORD: ${DB_PASSWORD:-library}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
     ports:
       - "127.0.0.1:8070:8070"
     depends_on:
