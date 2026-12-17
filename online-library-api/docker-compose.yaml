@@ -4,7 +4,7 @@ services:
     environment:
       MYSQL_DATABASE: online_library
       MYSQL_USER: ${DB_USERNAME:-library}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-library-local}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-library}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-local}
     ports:
       - "127.0.0.1:3308:3306"
