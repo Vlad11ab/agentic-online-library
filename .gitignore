@@ -4,5 +4,7 @@ target/
 .vscode/
 .DS_Store
 .env
+.env.*
+!.env.example
 node_modules/
 dist/
